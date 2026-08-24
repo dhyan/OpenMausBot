@@ -101,10 +101,11 @@ describe("configuration boundaries", () => {
 });
 
 describe("default fleet", () => {
-  it("ships Qwen and Hermes as custom-only engines", () => {
+  it("ships Qwen, Hermes, and Ollama as custom-only engines", () => {
     const map = instanceConfigs({});
     expect(map.qwen).toEqual({ driver: "qwenAgent", environment: {} });
     expect(map.hermes).toEqual({ driver: "hermesAgent", environment: {} });
+    expect(map.ollama).toEqual({ driver: "ollama", environment: {} });
   });
 
   it("ships Cursor as a default-fleet subscription engine", () => {
@@ -119,6 +120,7 @@ describe("default fleet", () => {
     expect(map.hermes?.driver).toBe("hermesAgent");
     expect(map.cursor?.driver).toBe("cursorAgent");
     expect(map.openaiCompat?.driver).toBe("openai-compat");
+    expect(map.ollama?.driver).toBe("ollama");
   });
 
   it("does not expand a one-off shadow fleet", () => {
